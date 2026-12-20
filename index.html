@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KREQA — Zero-Access Microsoft 365 &amp; Copilot AI Oversharing Audit</title>
+  <meta name="description" content="Fixed-fee, 5-day zero-access Microsoft 365 and Copilot AI oversharing readiness audit for 15–50 employee US startups and MSP/vCISO partners." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060913',
+            cyanGlow: '#22D3EE',
+            cobalt: '#6366F1',
+            amberWarn: '#F59E0B',
+            emeraldOk: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #060913;
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Interactive Constellation Background Canvas */
+    #telemetry-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Ambient Gradients */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(34, 211, 238, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 85% 22%, rgba(99, 102, 241, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
+    }
+
+    /* Glassmorphic Surface */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    .glass-header {
+      background: rgba(6, 9, 19, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    /* Custom Range Sliders */
+    input[type='range'].kreqa-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(51, 65, 85, 0.85);
+      outline: none;
+    }
+
+    input[type='range'].kreqa-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #22D3EE;
+      border: 2px solid #060913;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type='range'].kreqa-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    input[type='range'].kreqa-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #22D3EE;
+      border: 2px solid #060913;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+      cursor: pointer;
+    }
+
+    /* Subtle Float Animation for Hero Preview Card */
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    /* Pulse Indicator */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.92); }
+    }
+    .pulse-dot {
+      animation: softPulse 2s ease-in-out infinite;
+    }
+
+    /* SVG Gauge Smooth Transition */
+    .gauge-arc {
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+    }
+
+    /* Code Scrollbar */
+    pre::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(120deg, #22D3EE 0%, #818CF8 55%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+
+  <!-- Interactive Background Canvas & Ambient Glow -->
+  <canvas id="telemetry-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Main Content Layer -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- 1. Top Urgency Banner with Live Countdown to Jan 31, 2027 -->
+    <div class="w-full bg-gradient-to-r from-amber-500/15 via-slate-900/95 to-cyan-500/15 border-b border-amber-400/25 px-4 py-2.5">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center text-xs sm:text-sm">
+        <span class="inline-flex items-center gap-2 font-medium text-amber-200">
+          <span class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
+          Microsoft retires Restricted SharePoint Search on Jan 31, 2027 — audit your Copilot exposure now
+        </span>
+        <div id="countdown" class="font-mono text-xs bg-slate-950/80 border border-amber-400/30 rounded-lg px-3 py-1 text-cyan-300 tracking-wide whitespace-nowrap">
+          Calculating...
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Sticky Glass Header -->
+    <header class="sticky top-0 z-40 glass-header">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 3L31 8.5V17.5C31 25.1 25.4 30.8 18 33C10.6 30.8 5 25.1 5 17.5V8.5L18 3Z" fill="rgba(15,23,42,0.9)" stroke="url(#kreqaGrad)" stroke-width="2" />
+            <circle cx="18" cy="14" r="2.5" fill="#22D3EE" />
+            <circle cx="12.5" cy="21" r="2" fill="#6366F1" />
+            <circle cx="23.5" cy="21" r="2" fill="#10B981" />
+            <path d="M18 16.5L13.8 19.8M18 16.5L22.2 19.8M14.5 21H21.5" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="kreqaGrad" x1="5" y1="3" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22D3EE" />
+                <stop offset="0.55" stop-color="#6366F1" />
+                <stop offset="1" stop-color="#10B981" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="font-display font-bold text-xl tracking-wider text-white">KREQA</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#workflow" class="hover:text-cyan-300 transition-colors">How It Works</a>
+          <a href="#simulator" class="hover:text-cyan-300 transition-colors">Risk Simulator</a>
+          <a href="#collector" class="hover:text-cyan-300 transition-colors">Collector Script</a>
+          <a href="#pricing" class="hover:text-cyan-300 transition-colors">Pricing</a>
+          <a href="#trust" class="hover:text-cyan-300 transition-colors">Trust</a>
+        </nav>
+
+        <!-- Header CTA -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            data-open-modal="startup"
+            class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 shadow-lg shadow-cyan-500/20 transition-all active:scale-95"
+          >
+            Book Free Pilot
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. Artistic Hero Section -->
+    <main class="flex-1">
+      <section class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-1.5 text-[11px] sm:text-xs font-mono font-medium tracking-wider text-cyan-300 uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              Zero-Access Metadata Audit • Powered by CISA ScubaGear 2.0
+            </div>
+
+            <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[54px] leading-[1.08] tracking-tight text-white">
+              Stop Copilot from Leaking Payroll &amp; Board Decks —
+              <span class="text-gradient">Without Giving Us Admin Access.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              A fixed-fee, 5-day AI oversharing readiness audit for 15–50 person US startups. Your IT lead runs our open-source read-only script in 10 minutes. <span class="text-white font-medium">Zero file contents ever leave your tenant.</span>
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+              <a
+                href="#simulator"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 shadow-lg shadow-cyan-500/25 transition-all"
+              >
+                Launch Risk Simulator
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+              <a
+                href="#collector"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-slate-100 glass-card hover:bg-slate-800/80 transition-all"
+              >
+                <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Inspect Read-Only Script
+              </a>
+            </div>
+
+            <!-- Trust Micro-Pills -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-slate-400 font-mono">
+              <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> 14-Day Data Deletion</span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Mutual NDA + Signed RoE</span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> White-Label Ready for MSPs</span>
+            </div>
+          </div>
+
+          <!-- Right Floating Mini Executive PDF Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-2xl p-6 animate-float relative overflow-hidden">
+              <!-- Top sheen line -->
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-indigo-500 to-amber-400"></div>
+
+              <div class="flex items-center justify-between border-b border-slate-700/60 pb-4">
+                <div>
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Sample Deliverable • 5-Page PDF</div>
+                  <div class="font-display font-semibold text-white text-base mt-0.5">Acme FinTech Inc. — AI Readiness</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                  HIGH RISK
+                </span>
+              </div>
+
+              <!-- Risk Score Row -->
+              <div class="grid grid-cols-12 gap-4 py-5 items-center">
+                <div class="col-span-5 flex items-center justify-center">
+                  <div class="relative w-28 h-28">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                      <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(51,65,85,0.6)" stroke-width="10" />
+                      <circle cx="60" cy="60" r="50" fill="none" stroke="#F43F5E" stroke-width="10" stroke-linecap="round"
+                        stroke-dasharray="314.16" stroke-dashoffset="81.68" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                      <span class="font-display font-bold text-3xl text-white">74</span>
+                      <span class="text-[10px] font-mono text-slate-400">/ 100</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-span-7 space-y-2.5">
+                  <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-3">
+                    <div class="text-[11px] text-slate-400">Exposed 'Anyone' Links</div>
+                    <div class="font-mono font-semibold text-lg text-amber-300 mt-0.5">186 files</div>
+                  </div>
+                  <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-3">
+                    <div class="text-[11px] text-slate-400">Unlabeled Payroll / Board Folders</div>
+                    <div class="font-mono font-semibold text-lg text-rose-300 mt-0.5">14 locations</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Status Rows -->
+              <div class="space-y-2 text-xs font-mono border-t border-slate-700/60 pt-4">
+                <div class="flex items-center justify-between py-1">
+                  <span class="text-slate-400">ScubaGear 2.0 Baseline</span>
+                  <span class="text-amber-300">9 Failed • 4 Warnings</span>
+                </div>
+                <div class="flex items-center justify-between py-1">
+                  <span class="text-slate-400">RSS Retirement Readiness</span>
+                  <span class="text-rose-300">Action Needed &lt; Jan 31</span>
+                </div>
+                <div class="flex items-center justify-between py-1">
+                  <span class="text-slate-400">DMARC / Spoofing Check</span>
+                  <span class="text-emerald-400">p=reject • Verified</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Interactive AI Oversharing Risk Simulator -->
+      <section id="simulator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Interactive Telemetry Estimator</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">AI Oversharing Risk Simulator</h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Adjust the sliders to model your Microsoft 365 tenant and see your estimated Copilot blast-radius score before turning on Restricted Content Discovery.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Sliders Panel -->
+          <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-7">
+            <div class="space-y-6">
+              <!-- Slider 1 -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-sm">
+                  <label for="sim-employees" class="font-medium text-slate-200">Employees (M365 Seats)</label>
+                  <span id="val-employees" class="font-mono font-semibold text-cyan-300">35</span>
+                </div>
+                <input id="sim-employees" type="range" min="15" max="100" value="35" class="kreqa-slider" />
+              </div>
+
+              <!-- Slider 2 -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-sm">
+                  <label for="sim-sites" class="font-medium text-slate-200">SharePoint Sites &amp; Teams Channels</label>
+                  <span id="val-sites" class="font-mono font-semibold text-cyan-300">22</span>
+                </div>
+                <input id="sim-sites" type="range" min="5" max="80" value="22" class="kreqa-slider" />
+              </div>
+
+              <!-- Slider 3 -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-sm">
+                  <label for="sim-links" class="font-medium text-slate-200">Legacy 'Anyone' Anonymous Links</label>
+                  <span id="val-links" class="font-mono font-semibold text-amber-300">140</span>
+                </div>
+                <input id="sim-links" type="range" min="0" max="500" value="140" class="kreqa-slider" />
+              </div>
+
+              <!-- Slider 4 -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between text-sm">
+                  <label for="sim-folders" class="font-medium text-slate-200">Unlabeled Sensitive Folders (Payroll / HR / Board)</label>
+                  <span id="val-folders" class="font-mono font-semibold text-rose-300">18</span>
+                </div>
+                <input id="sim-folders" type="range" min="0" max="100" value="18" class="kreqa-slider" />
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-900/70 border border-slate-700/50 p-4 text-xs text-slate-400 leading-relaxed">
+              <strong class="text-slate-200">How this works:</strong> Estimates are modeled on typical 15–50 person B2B startups using default SharePoint sharing policies prior to sensitivity labeling. Run our read-only collector to replace estimates with exact metadata counts.
+            </div>
+          </div>
+
+          <!-- Live Animated SVG Gauge Output -->
+          <div class="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-between text-center">
+            <div class="w-full flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Simulated Risk Score</span>
+              <span id="sim-tier-badge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                ELEVATED RISK
+              </span>
+            </div>
+
+            <div class="relative w-52 h-52 my-4 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 180 180">
+                <circle cx="90" cy="90" r="76" fill="none" stroke="rgba(51,65,85,0.55)" stroke-width="14" />
+                <circle
+                  id="sim-gauge-arc"
+                  class="gauge-arc"
+                  cx="90"
+                  cy="90"
+                  r="76"
+                  fill="none"
+                  stroke="#F59E0B"
+                  stroke-width="14"
+                  stroke-linecap="round"
+                  stroke-dasharray="477.52"
+                  stroke-dashoffset="190"
+                />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="sim-score" class="font-display font-bold text-5xl text-white">62</span>
+                <span class="text-xs font-mono text-slate-400 mt-1">out of 100</span>
+              </div>
+            </div>
+
+            <div class="w-full grid grid-cols-2 gap-3 text-left">
+              <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-3.5">
+                <div class="text-[11px] text-slate-400">Est. Blast-Radius Files</div>
+                <div id="sim-files" class="font-mono font-semibold text-lg text-white mt-0.5">1,240</div>
+              </div>
+              <div class="rounded-xl bg-slate-900/75 border border-slate-700/50 p-3.5">
+                <div class="text-[11px] text-slate-400">Remediation Window</div>
+                <div id="sim-window" class="font-mono font-semibold text-lg text-cyan-300 mt-0.5">14 Days</div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-open-modal="startup"
+              class="w-full mt-5 py-3 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:from-cyan-300 hover:to-indigo-300 transition-all"
+            >
+              Get Exact Tenant Audit ($1,950 Fixed)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 3-Step Zero-Access Workflow + Interactive Code Inspector -->
+      <section id="workflow" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <div class="text-xs font-mono uppercase tracking-widest text-indigo-400">Zero-Access Architecture</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">3 Steps. Zero Credentials Shared.</h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            We never ask for Global Admin OAuth or touch your production files. Your own IT lead stays in complete control from start to finish.
+          </p>
+        </div>
+
+        <!-- 3-Step Cards -->
+        <div class="grid md:grid-cols-3 gap-6 mb-14">
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center font-mono font-bold text-cyan-300">01</div>
+            <h3 class="font-display font-semibold text-xl text-white">Run Read-Only Script</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Your IT lead runs our transparent PowerShell script locally in ~10 minutes using a read-only <code class="font-mono text-cyan-300 text-xs">Global Reader</code> session. Inspect every line first.
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center font-mono font-bold text-indigo-300">02</div>
+            <h3 class="font-display font-semibold text-xl text-white">Share Metadata JSON</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Upload only the sanitized metadata summary under a Mutual NDA — file counts, sharing scopes, and ScubaGear pass/fail flags. <span class="text-white">Zero document contents.</span>
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center font-mono font-bold text-emerald-300">03</div>
+            <h3 class="font-display font-semibold text-xl text-white">5-Page PDF in 5 Days</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Receive an executive AI Oversharing Readiness PDF, ranked top-10 risky folders, and copy-paste PowerShell remediation commands for safe cleanup.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Tabbed Terminal / Code Viewer -->
+        <div id="collector" class="glass-card rounded-2xl overflow-hidden scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-slate-950/80 border-b border-slate-700/60">
+            <div class="flex items-center gap-2 overflow-x-auto">
+              <button type="button" data-code-tab="ps1" class="code-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/35 whitespace-nowrap">
+                collect_metadata.ps1
+              </button>
+              <button type="button" data-code-tab="json" class="code-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-400 hover:text-slate-200 border border-transparent whitespace-nowrap">
+                ScubaResults.json
+              </button>
+              <button type="button" data-code-tab="py" class="code-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-400 hover:text-slate-200 border border-transparent whitespace-nowrap">
+                generate_report.py
+              </button>
+            </div>
+            <button
+              type="button"
+              id="copy-code-btn"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/50 transition-colors"
+            >
+              <span id="copy-code-label">Copy Snippet</span>
+            </button>
+          </div>
+
+          <pre class="p-5 sm:p-6 text-xs sm:text-[13px] font-mono leading-relaxed text-slate-200 overflow-x-auto bg-[#070B16]"><code id="code-viewer-content"></code></pre>
+        </div>
+      </section>
+
+      <!-- 6. Interactive Pricing Section with Toggle Switch -->
+      <section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 scroll-mt-20">
+        <div class="text-center max-w-3xl mx-auto mb-10 space-y-4">
+          <div class="text-xs font-mono uppercase tracking-widest text-emerald-400">Transparent Fixed Pricing</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Simple Pricing. No Annual Lock-In.</h2>
+
+          <!-- Toggle Switch -->
+          <div class="inline-flex items-center p-1.5 rounded-2xl bg-slate-900/85 border border-slate-700/60 mt-3">
+            <button
+              type="button"
+              id="toggle-startup"
+              class="px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-cyan-400 text-slate-950 shadow"
+            >
+              US Startups (Direct)
+            </button>
+            <button
+              type="button"
+              id="toggle-msp"
+              class="px-5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white"
+            >
+              MSPs &amp; vCISOs (White-Label)
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct Startup Pricing Grid -->
+        <div id="pricing-startup" class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <div class="glass-card rounded-2xl p-8 border-cyan-400/40 relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-mono uppercase tracking-wider text-cyan-300">Most Popular</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">5-Day Turnaround</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-white">AI Blast-Radius Audit</h3>
+              <p class="text-sm text-slate-400 mt-1">Complete one-time readiness diagnostic for 15–50 person M365 tenants.</p>
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="font-display font-bold text-4xl sm:text-5xl text-white">$1,950</span>
+                <span class="text-sm text-slate-400 font-mono">one-off fixed fee</span>
+              </div>
+              <ul class="mt-7 space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>Read-only ScubaGear 2.0 + SharePoint metadata analysis</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>5-page Executive Readiness PDF for CEO, CTO &amp; auditors</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>Ranked Top 10 high-risk exposed folder locations</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>Jan 31, 2027 RSS-to-RCD migration checklist &amp; fix scripts</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>45-minute walkthrough &amp; 14-day data destruction certificate</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-open-modal="startup"
+              class="w-full mt-8 py-3.5 rounded-xl font-semibold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition-all"
+            >
+              Book Fixed-Fee Audit
+            </button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-mono uppercase tracking-wider text-indigo-300">Continuous Hygiene</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-indigo-500/15 text-indigo-300 border border-indigo-400/30">Cancel Anytime</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-white">Drift Monitoring Retainer</h3>
+              <p class="text-sm text-slate-400 mt-1">Keep Copilot permissions clean as employees share new folders every month.</p>
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="font-display font-bold text-4xl sm:text-5xl text-white">$499</span>
+                <span class="text-sm text-slate-400 font-mono">/ month</span>
+              </div>
+              <ul class="mt-7 space-y-3 text-sm text-slate-200">
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>Automated monthly re-scan of sharing scope drift</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>New <code class="font-mono text-xs text-amber-300">Anyone</code> links &amp; shadow AI OAuth app alerts</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>Quarterly SOC 2 / cyber-insurance evidence summary PDF</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>Priority email &amp; Slack remediation guidance</span></li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-open-modal="startup"
+              class="w-full mt-8 py-3.5 rounded-xl font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-600/60 transition-all"
+            >
+              Add Drift Monitoring
+            </button>
+          </div>
+        </div>
+
+        <!-- MSP / vCISO Partner Pricing View -->
+        <div id="pricing-msp" class="hidden max-w-3xl mx-auto">
+          <div class="glass-card rounded-2xl p-8 sm:p-10 border-emerald-400/40 relative">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-mono uppercase tracking-wider text-emerald-300">Wholesale Partner Program</span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+                1st Pilot Report Free
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">White-Label AI Oversharing Report</h3>
+            <p class="text-sm sm:text-base text-slate-300 mt-2">
+              You keep the client relationship and admin trust. Send us your client's sanitized metadata output—we return an executive PDF branded with <strong class="text-white">your logo</strong>. Resell it at <span class="text-emerald-300 font-mono font-semibold">$2,500–$4,000</span>.
+            </p>
+            <div class="mt-6 flex items-baseline gap-2">
+              <span class="font-display font-bold text-5xl text-white">$750</span>
+              <span class="text-sm text-slate-400 font-mono">wholesale / client report</span>
+            </div>
+            <ul class="mt-7 grid sm:grid-cols-2 gap-3.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>100% white-labeled with your MSP/vCISO branding</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>72-hour turnaround from metadata upload</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>Zero KREQA outreach to your clients ever</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 mt-0.5">✓</span> <span>Copy-paste PowerShell cleanup kit included</span></li>
+            </ul>
+            <button
+              type="button"
+              data-open-modal="msp"
+              class="w-full mt-8 py-3.5 rounded-xl font-semibold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 transition-all"
+            >
+              Claim Free White-Label Pilot Report
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Trust, Privacy & Compliance Grid -->
+      <section id="trust" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 scroll-mt-20">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <div class="text-xs font-mono uppercase tracking-widest text-cyan-400">Security &amp; Data Handling</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Built for Skeptical US CTOs</h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            We practice the same strict operational hygiene we recommend to your team.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-6 space-y-2.5">
+            <div class="font-mono text-xs text-emerald-400">01 • RETENTION</div>
+            <h3 class="font-display font-semibold text-lg text-white">14-Day Data Destruction Guarantee</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              All client-submitted JSON/CSV metadata is permanently wiped within 14 calendar days of final report delivery, with a written confirmation of deletion.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-2.5">
+            <div class="font-mono text-xs text-cyan-400">02 • SECRETS</div>
+            <h3 class="font-display font-semibold text-lg text-white">Zero Plaintext Credentials</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              We never collect, store, or request passwords, client secrets, or persistent Global Admin OAuth tokens. All scanning runs locally inside your tenant.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-2.5">
+            <div class="font-mono text-xs text-indigo-400">03 • LEGAL</div>
+            <h3 class="font-display font-semibold text-lg text-white">Mutual NDA &amp; Signed RoE</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Every engagement starts with a clean 1-page Mutual NDA and signed Rules of Engagement defining exact scope, contacts, and emergency halt authority.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-2.5">
+            <div class="font-mono text-xs text-amber-400">04 • DOGFOODING</div>
+            <h3 class="font-display font-semibold text-lg text-white">Own-Domain Hardening</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Verify <code class="font-mono text-xs text-cyan-300">kreqa.com</code> yourself: strict <code class="font-mono text-xs text-slate-200">SPF (-all)</code>, signed <code class="font-mono text-xs text-slate-200">DKIM</code>, and enforced <code class="font-mono text-xs text-slate-200">DMARC p=reject</code>.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-2.5 sm:col-span-2">
+            <div class="font-mono text-xs text-slate-400">05 • TRANSPARENT SCOPE DISCLAIMER</div>
+            <h3 class="font-display font-semibold text-lg text-white">Pre-Audit Readiness — Not an Accredited SOC 2 Pentest</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              KREQA delivers metadata-only configuration reviews and AI oversharing remediation plans based on CISA ScubaGear 2.0 and Microsoft sharing exports. Our reports prepare your team and accelerate compliance readiness, and do <strong class="text-white">not</strong> replace an accredited third-party SOC 2 penetration test.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. Clean Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/70 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
+        <div class="flex flex-col sm:flex-row items-center gap-3 text-slate-400">
+          <span class="font-display font-bold text-white tracking-wider">KREQA</span>
+          <span class="hidden sm:inline text-slate-600">•</span>
+          <span>kreqa.com</span>
+          <span class="hidden sm:inline text-slate-600">•</span>
+          <a href="mailto:founder@kreqa.com" class="text-cyan-400 hover:text-cyan-300 font-mono">founder@kreqa.com</a>
+        </div>
+        <div class="text-xs text-slate-500 text-center md:text-right">
+          Metadata-Only Zero-Access Audits • 14-Day Data Deletion • © 2026 KREQA. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 8. Interactive Pilot Request Modal -->
+  <div id="pilot-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass-card rounded-2xl w-full max-w-md p-6 sm:p-8 relative border-cyan-400/35">
+      <button type="button" id="close-modal-btn" aria-label="Close modal" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="modal-form-view">
+        <div class="text-xs font-mono uppercase tracking-wider text-cyan-400 mb-1">Zero-Access Onboarding</div>
+        <h3 id="modal-title" class="font-display font-bold text-2xl text-white">Request Your Pilot Audit</h3>
+        <p class="text-xs text-slate-400 mt-1 mb-5">No credentials required. We'll send the Mutual NDA and inspectable collector script.</p>
+
+        <form id="pilot-form" class="space-y-4">
+          <div>
+            <label for="lead-name" class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+            <input id="lead-name" type="text" required placeholder="Alex Rivera"
+              class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label for="lead-email" class="block text-xs font-medium text-slate-300 mb-1">Work Email</label>
+            <input id="lead-email" type="email" required placeholder="alex@company.com"
+              class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="lead-size" class="block text-xs font-medium text-slate-300 mb-1">Company Size</label>
+              <select id="lead-size" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                <option value="15-30">15–30 staff</option>
+                <option value="31-50" selected>31–50 staff</option>
+                <option value="51-100">51–100 staff</option>
+                <option value="MSP">MSP / Multiple</option>
+              </select>
+            </div>
+            <div>
+              <label for="lead-track" class="block text-xs font-medium text-slate-300 mb-1">Track</label>
+              <select id="lead-track" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                <option value="startup">US Startup (Direct)</option>
+                <option value="msp">MSP / vCISO Partner</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full mt-2 py-3 rounded-xl font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 transition-all">
+            Send Me the Collector &amp; NDA
+          </button>
+        </form>
+      </div>
+
+      <div id="modal-success-view" class="hidden text-center py-6 space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-2xl">
+          ✓
+        </div>
+        <h3 class="font-display font-bold text-2xl text-white">Request Received</h3>
+        <p id="modal-success-text" class="text-sm text-slate-300 leading-relaxed"></p>
+        <button type="button" id="modal-done-btn" class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600/60">
+          Back to KREQA
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // 1. Live Countdown Timer to January 31, 2027 (UTC end of day)
+    (function initCountdown() {
+      const target = new Date('2027-01-31T23:59:59Z').getTime();
+      const el = document.getElementById('countdown');
+
+      function update() {
+        const now = Date.now();
+        const diff = target - now;
+        if (diff <= 0) {
+          el.textContent = 'RSS RETIREMENT ACTIVE';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        el.textContent = `${String(days).padStart(2, '0')}d : ${String(hrs).padStart(2, '0')}h : ${String(mins).padStart(2, '0')}m : ${String(secs).padStart(2, '0')}s`;
+      }
+      update();
+      setInterval(update, 1000);
+    })();
+
+    // 2. Interactive HTML5 Canvas Constellation / Mesh Background
+    window.addEventListener('load', function () {
+      const canvas = document.getElementById('telemetry-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      const mouse = { x: -9999, y: -9999, radius: 150 };
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(72, Math.max(28, Math.floor((width * height) / 22000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.8 + 0.8,
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      resize();
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          // Subtle node-to-node links
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 135) {
+              ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - dist / 135) * 0.12})`;
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+
+          // Subtle cursor tether
+          const mdx = p.x - mouse.x;
+          const mdy = p.y - mouse.y;
+          const mdist = Math.hypot(mdx, mdy);
+          if (mdist < mouse.radius) {
+            ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - mdist / mouse.radius) * 0.28})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    });
+
+    // 3. Interactive AI Oversharing Risk Simulator
+    (function initSimulator() {
+      const inputs = {
+        employees: document.getElementById('sim-employees'),
+        sites: document.getElementById('sim-sites'),
+        links: document.getElementById('sim-links'),
+        folders: document.getElementById('sim-folders'),
+      };
+      const labels = {
+        employees: document.getElementById('val-employees'),
+        sites: document.getElementById('val-sites'),
+        links: document.getElementById('val-links'),
+        folders: document.getElementById('val-folders'),
+      };
+      const scoreEl = document.getElementById('sim-score');
+      const arcEl = document.getElementById('sim-gauge-arc');
+      const badgeEl = document.getElementById('sim-tier-badge');
+      const filesEl = document.getElementById('sim-files');
+      const windowEl = document.getElementById('sim-window');
+      const circumference = 2 * Math.PI * 76; // 477.52
+
+      function recalc() {
+        const emp = Number(inputs.employees.value);
+        const sites = Number(inputs.sites.value);
+        const links = Number(inputs.links.value);
+        const folders = Number(inputs.folders.value);
+
+        labels.employees.textContent = emp;
+        labels.sites.textContent = sites;
+        labels.links.textContent = links;
+        labels.folders.textContent = folders;
+
+        // Deterministic weighted score 0-100
+        const raw =
+          (emp / 100) * 14 +
+          (sites / 80) * 18 +
+          (links / 500) * 34 +
+          (folders / 100) * 34;
+        const score = Math.min(100, Math.max(8, Math.round(raw * 1.15)));
+        const estFiles = Math.round(links * 4.5 + folders * 28 + sites * 12);
+
+        scoreEl.textContent = score;
+        filesEl.textContent = estFiles.toLocaleString();
+        arcEl.style.strokeDashoffset = circumference * (1 - score / 100);
+
+        if (score < 40) {
+          arcEl.style.stroke = '#10B981';
+          badgeEl.textContent = 'LOW RISK';
+          badgeEl.className = 'px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          windowEl.textContent = '30 Days';
+          windowEl.className = 'font-mono font-semibold text-lg text-emerald-300 mt-0.5';
+        } else if (score < 70) {
+          arcEl.style.stroke = '#F59E0B';
+          badgeEl.textContent = 'ELEVATED RISK';
+          badgeEl.className = 'px-3 py-1 rounded-full text-xs font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+          windowEl.textContent = '14 Days';
+          windowEl.className = 'font-mono font-semibold text-lg text-amber-300 mt-0.5';
+        } else {
+          arcEl.style.stroke = '#F43F5E';
+          badgeEl.textContent = 'CRITICAL RISK';
+          badgeEl.className = 'px-3 py-1 rounded-full text-xs font-mono font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30';
+          windowEl.textContent = 'Immediate';
+          windowEl.className = 'font-mono font-semibold text-lg text-rose-300 mt-0.5';
+        }
+      }
+
+      Object.values(inputs).forEach((el) => el.addEventListener('input', recalc));
+      recalc();
+    })();
+
+    // 4. Interactive Tabbed Code Inspector
+    (function initCodeViewer() {
+      const snippets = {
+        ps1: `# KREQA Zero-Access Collector (Read-Only Metadata Only)
+# Requires: Global Reader (NO file contents are ever read or exported)
+# Runtime: ~10 minutes locally on your IT admin workstation
+
+Invoke-SCuBA -ProductNames "aad","sharepoint","teams","exo" \`
+  -OutPath ".\\kreqa_export" -Quiet
+
+# Export aggregated sharing scope counts only (no filenames/content)
+$Summary = Get-SPOSite -Limit All | ForEach-Object {
+  [PSCustomObject]@{
+    SiteURL        = $_.Url
+    SharingCap     = $_.SharingCapability
+    ExternalCount  = $_.StorageUsageCurrent # Metadata placeholder
+    SensitivityTag = $_.SensitivityLabel
+  }
+}
+$Summary | Export-Csv ".\\kreqa_export\\sharepoint_oversharing.csv" -NoTypeInformation
+Write-Host "Done. Review .\\kreqa_export before sharing under Mutual NDA."`,
+        json: `{
+  "MetaData": {
+    "Product": "CISA ScubaGear 2.0",
+    "TenantSize": "35 Employees",
+    "Mode": "Read-Only Metadata Only"
+  },
+  "Results": [
+    {
+      "PolicyId": "MS.SHAREPOINT.1.3v1",
+      "Control": "Anonymous 'Anyone' sharing links disabled",
+      "Criticality": "High",
+      "Result": "Fail",
+      "AIRisk": "Copilot & external links expose unlabeled folders"
+    },
+    {
+      "PolicyId": "MS.AAD.9.1v1",
+      "Control": "Restrict user consent to third-party AI apps",
+      "Criticality": "Critical",
+      "Result": "Fail",
+      "AIRisk": "Unreviewed OAuth agents inherit broad Drive/Mail access"
+    }
+  ]
+}`,
+        py: `# generate_report.py — Local 5-Page Executive PDF Builder
+from pathlib import Path
+import json, csv
+
+def calculate_ai_risk_score(scuba_json: dict, sp_rows: list) -> dict:
+    failed = sum(1 for r in scuba_json["Results"] if r["Result"] == "Fail")
+    anyone_links = sum(1 for row in sp_rows if row["SharingScope"] == "Anyone")
+    unlabeled = sum(1 for row in sp_rows if row["SensitivityLabel"] == "None")
+    score = min(100, failed * 6 + anyone_links * 0.4 + unlabeled * 0.8)
+    return {
+        "risk_score": round(score),
+        "failed_controls": failed,
+        "anyone_links": anyone_links,
+        "unlabeled_sensitive": unlabeled,
+    }`,
+      };
+
+      const contentEl = document.getElementById('code-viewer-content');
+      const tabBtns = document.querySelectorAll('.code-tab-btn');
+      const copyBtn = document.getElementById('copy-code-btn');
+      const copyLabel = document.getElementById('copy-code-label');
+      let currentKey = 'ps1';
+
+      function setTab(key) {
+        currentKey = key;
+        contentEl.textContent = snippets[key];
+        tabBtns.forEach((btn) => {
+          const active = btn.dataset.codeTab === key;
+          btn.className = active
+            ? 'code-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/35 whitespace-nowrap'
+            : 'code-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-400 hover:text-slate-200 border border-transparent whitespace-nowrap';
+        });
+      }
+
+      tabBtns.forEach((btn) => btn.addEventListener('click', () => setTab(btn.dataset.codeTab)));
+      setTab('ps1');
+
+      copyBtn.addEventListener('click', () => {
+        const textArea = document.createElement('textarea');
+        textArea.value = snippets[currentKey];
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+          copyLabel.textContent = 'Copied!';
+          setTimeout(() => { copyLabel.textContent = 'Copy Snippet'; }, 1800);
+        } finally {
+          document.body.removeChild(textArea);
+        }
+      });
+    })();
+
+    // 5. Pricing Toggle Switch
+    (function initPricingToggle() {
+      const btnStartup = document.getElementById('toggle-startup');
+      const btnMsp = document.getElementById('toggle-msp');
+      const viewStartup = document.getElementById('pricing-startup');
+      const viewMsp = document.getElementById('pricing-msp');
+
+      btnStartup.addEventListener('click', () => {
+        viewStartup.classList.remove('hidden');
+        viewMsp.classList.add('hidden');
+        btnStartup.className = 'px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-cyan-400 text-slate-950 shadow';
+        btnMsp.className = 'px-5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white';
+      });
+
+      btnMsp.addEventListener('click', () => {
+        viewMsp.classList.remove('hidden');
+        viewStartup.classList.add('hidden');
+        btnMsp.className = 'px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-emerald-400 text-slate-950 shadow';
+        btnStartup.className = 'px-5 py-2 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white';
+      });
+    })();
+
+    // 6. Pilot Request Modal
+    (function initModal() {
+      const modal = document.getElementById('pilot-modal');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const doneBtn = document.getElementById('modal-done-btn');
+      const formView = document.getElementById('modal-form-view');
+      const successView = document.getElementById('modal-success-view');
+      const form = document.getElementById('pilot-form');
+      const trackSelect = document.getElementById('lead-track');
+      const successText = document.getElementById('modal-success-text');
+
+      function openModal(track) {
+        if (track) trackSelect.value = track;
+        formView.classList.remove('hidden');
+        successView.classList.add('hidden');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.dataset.openModal));
+      });
+      closeBtn.addEventListener('click', closeModal);
+      doneBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('lead-name').value.trim();
+        const email = document.getElementById('lead-email').value.trim();
+        const trackLabel = trackSelect.value === 'msp' ? 'MSP/vCISO white-label' : 'direct startup';
+        successText.textContent = `Thanks, ${name}. We've queued the Mutual NDA and read-only collector package for your ${trackLabel} pilot at ${email}. You can also reach us directly at founder@kreqa.com.`;
+        formView.classList.add('hidden');
+        successView.classList.remove('hidden');
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
